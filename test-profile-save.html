@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile Save Test</title>
+</head>
+<body>
+    <h2>Profile Save Test</h2>
+    <button onclick="testProfileSave()">Test Profile Save</button>
+    <div id="result"></div>
+
+    <script>
+        async function testProfileSave() {
+            const token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImNtb3dobDlwdzAwMDJjbWJkM3I4OW1mYWciLCJlbWFpbCI6ImpvaG4uZG9lQGNvbXBhbnkuY29tIiwicm9sZSI6IlZJRVdFUiIsIm9yZ2FuaXphdGlvbklkIjoiY21vd2hsOWxiMDAwMGNtYmQ4Z3A0OGxrNSIsInNlc3Npb25JZCI6ImNtb3dob3BnZzAwMGxvMzY5anA0NHk3ZGkiLCJpYXQiOjE3NzgyMTkyMzgsImV4cCI6MTc3ODIxOTkxMH0.ED8z-wDmHtV-EmV7bdTJk74o0dJtG4X5qjdk99Z85-w';
+            
+            document.getElementById('result').innerHTML = 'Testing...';
+            
+            try {
+                const response = await fetch('http://localhost:3001/api/users/profile', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`,
+                    },
+                    body: JSON.stringify({
+                        firstName: 'Test From HTML',
+                        lastName: 'Test From HTML',
+                        department: 'Test Department'
+                    }),
+                });
+
+                console.log('Response status:', response.status);
+                console.log('Response ok:', response.ok);
+
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log('Success:', data);
+                    document.getElementById('result').innerHTML = `<pre style="color: green;">SUCCESS: ${JSON.stringify(data, null, 2)}</pre>`;
+                } else {
+                    const error = await response.json();
+                    console.log('Error:', error);
+                    document.getElementById('result').innerHTML = `<pre style="color: red;">ERROR: ${JSON.stringify(error, null, 2)}</pre>`;
+                }
+            } catch (error) {
+                console.error('Network error:', error);
+                document.getElementById('result').innerHTML = `<pre style="color: red;">NETWORK ERROR: ${error.message}</pre>`;
+            }
+        }
+    </script>
+</body>
+</html>
